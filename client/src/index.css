@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-ink; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-ink text-white hover:bg-[#1f3159]; }
+  .btn-accent { @apply btn bg-turmeric text-ink hover:bg-[#f0b11d]; }
+  .btn-ghost { @apply btn border border-line bg-white text-ink hover:border-ink; }
+  .btn-danger { @apply btn bg-madder text-white hover:bg-[#9a2f25]; }
+  .input { @apply w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm placeholder:text-mute/70 focus:border-ink focus:outline-none; }
+  .label { @apply mb-1 block text-sm font-semibold; }
+  .field-error { @apply mt-1 text-sm text-madder; }
+  .panel { @apply rounded-lg border border-line bg-white; }
+  .table-wrap { @apply overflow-x-auto rounded-lg border border-line bg-white; }
+  .th { @apply px-4 py-3 text-left text-sm font-semibold text-mute; }
+  .td { @apply px-4 py-3 text-sm align-middle; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
